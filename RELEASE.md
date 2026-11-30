@@ -13,6 +13,7 @@ Please follow the established format:
  - Load node details on the first node click instead of at startup. (#2782)
  - Drop support for Kedro versions below 1.6.0. (#2782)
  - Extend dataset statistics to dictionaries of DataFrames, such as partitioned and multi-sheet Excel datasets. (#2771)
+ - Add dataset statistics for Polars `DataFrame` and `LazyFrame` datasets. (#2811)
 
 ## Breaking changes to the API
  - Move the `kedro_viz.integrations.kedro` modules into `hooks`, `lite`, `live` and `inspection` subpackages, and add a required `context` argument to `create_api_app_from_project`. (#2782)
