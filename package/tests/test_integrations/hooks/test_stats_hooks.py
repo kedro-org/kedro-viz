@@ -14,6 +14,15 @@ def test_dataset_stats_hook_create(example_dataset_stats_hook_obj):
     assert isinstance(example_dataset_stats_hook_obj._stats, defaultdict)
 
 
+def test_dataset_stats_hook_keeps_its_pre_13_import_path():
+    """Project ``settings.py`` files import the hook from the old ``hooks`` module path."""
+    from kedro_viz.integrations.kedro import hooks
+    from kedro_viz.integrations.kedro.hooks import stats_hooks
+
+    assert hooks.DatasetStatsHook is stats_hooks.DatasetStatsHook
+    assert hooks.dataset_stats_hook is stats_hooks.dataset_stats_hook
+
+
 def test_after_catalog_created(example_dataset_stats_hook_obj, example_catalog):
     example_dataset_stats_hook_obj.after_catalog_created(example_catalog)
 

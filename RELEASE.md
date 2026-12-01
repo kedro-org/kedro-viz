@@ -16,7 +16,7 @@ Please follow the established format:
  - Add dataset statistics for Polars `DataFrame` and `LazyFrame` datasets. (#2811)
 
 ## Breaking changes to the API
- - Move the `kedro_viz.integrations.kedro` modules into `hooks`, `lite`, `live` and `inspection` subpackages, and add a required `context` argument to `create_api_app_from_project`. (#2782)
+ - Move the `kedro_viz.integrations.kedro` modules into `hooks`, `lite`, `live` and `inspection` subpackages, and add a required `context` argument to `create_api_app_from_project`. `DatasetStatsHook` can still be imported from `kedro_viz.integrations.kedro.hooks`. (#2782)
 
 ## Bug fixes and other changes
  - Stop `kedro viz run` waiting up to 10 minutes when the server process crashes on startup, and exit with a clear error instead. This does not apply when `--autoreload` is used. (#2813)
