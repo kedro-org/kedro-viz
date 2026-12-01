@@ -324,12 +324,48 @@ def test_task_parameters_preserve_value_types() -> None:
         ({"a": {"b": 1}}, "a.b", 1),
         ({"a": {"b": 1}}, "a.c", None),
         ({"a": {"b": 1}}, "x.y", None),
+        ({"ns.opts": {"lr": 0.1}}, "ns.opts", {"lr": 0.1}),
+        ({"ns.opts": {"lr": 0.1}}, "ns.opts.lr", 0.1),
+        ({"a": {"b.c": 1}}, "a.b.c", 1),
+        ({"a": {"b": 1}, "a.b": 2}, "a.b", 2),
+        ({"a.b": 2, "a": {"b": 1}}, "a.b", 1),
+        ({"a": {"b": 1}, "a.b": None}, "a.b", None),
     ],
 )
 def test_resolve_param(parameters: dict[str, Any], dotted: str, expected: Any) -> None:
     assert build_parameters_from_inputs([f"params:{dotted}"], parameters) == {
         dotted: expected
     }
+
+
+def test_resolve_param_matches_every_name_the_live_context_registers() -> None:
+    """Each ``params:`` dataset Kedro registers resolves to the value Kedro gives it."""
+    from dataclasses import dataclass
+
+    from fastapi.encoders import jsonable_encoder
+    from kedro.framework.context import KedroContext
+
+    @dataclass
+    class Options:
+        lr: float = 0.1
+
+    parameters = {
+        "ns2.opts": {"lr": 0.1, "layers": {"depth": 3}},
+        "model": {"count": 3, "head.size": 8},
+        "typed": Options(),
+        "a": {"b": 1},
+        "a.b": 2,
+        "empty": None,
+    }
+    live_context = cast(KedroContext, SimpleNamespace(params=parameters))
+    registered = KedroContext._get_parameters(live_context)
+    registered.pop("parameters")
+
+    for ref, value in registered.items():
+        name = ref.removeprefix("params:")
+        assert build_parameters_from_inputs([ref], parameters) == {
+            name: jsonable_encoder(value)
+        }, ref
 
 
 def test_parameter_dataset_type_is_none() -> None:

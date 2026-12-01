@@ -23,6 +23,9 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+# Marks a parameter path that is absent, so a parameter whose value is None still counts.
+_NOT_FOUND = object()
+
 
 class DatasetEntry(BaseModel):
     """Dataset references indexed under their base name, without an ``@`` suffix.
@@ -93,21 +96,32 @@ def _to_json_compatible(value: Any) -> Any:
         return str(value)
 
 
-def _resolve_parameters(parameters: dict[str, Any], dotted: str) -> Any:
-    """Look up a dotted path, returning ``None`` when it is absent.
+def _resolve_parameters(parameters: Mapping[Any, Any], dotted: str) -> Any:
+    """Look up ``params:<dotted>`` the way ``KedroContext`` registers it, or return ``None``.
 
-    The path steps through dictionaries and through the fields of typed parameters,
-    as Kedro does when it registers nested ``params:`` datasets.
+    Kedro registers every top-level key, then every dictionary key and typed-parameter
+    field below it, joined to its parent with ``.``. So a flat key such as ``ns.opts`` and
+    a nested ``ns: {opts: ...}`` both resolve. When two paths give the same name, the one
+    Kedro registers later wins, so this walks the keys in the same order.
     """
     from kedro.validation.utils import get_typed_fields
 
-    node: Any = parameters
-    for key in dotted.split("."):
-        fields = node if isinstance(node, dict) else get_typed_fields(node)
-        if fields is None or key not in fields:
-            return None
-        node = fields[key]
-    return node
+    def find(fields: Mapping[Any, Any], path: str) -> Any:
+        found: Any = _NOT_FOUND
+        for key, value in fields.items():
+            name = str(key)
+            if name == path:
+                found = value
+            elif path.startswith(f"{name}."):
+                nested = value if isinstance(value, dict) else get_typed_fields(value)
+                if nested is not None:
+                    match = find(nested, path[len(name) + 1 :])
+                    if match is not _NOT_FOUND:
+                        found = match
+        return found
+
+    value = find(parameters, dotted)
+    return None if value is _NOT_FOUND else value
 
 
 class InspectionInputs(BaseModel, frozen=True):
