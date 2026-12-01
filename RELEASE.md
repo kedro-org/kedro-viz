@@ -5,7 +5,7 @@ Please follow the established format:
 - Use present tense (e.g. 'Add new feature')
 - Include the ID number for the related PR (or PRs) in parentheses
 -->
-# # Release 13.0.0
+# Upcoming Release
 
 ## Major features and improvements
  - Dropped support for Python 3.10 (EOL Oct 2026). Minimum supported version is now 3.11.
