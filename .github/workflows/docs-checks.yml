@@ -10,6 +10,8 @@ on:
       - 'Makefile'
       - 'zensical.toml'
       - 'package/pyproject.toml'
+      - 'tools/*.py'
+      - 'tools/tests/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
@@ -45,6 +47,10 @@ jobs:
       - name: Check viz documentation
         run: |
           make check-docs
+      - name: Test the docs tools for AI agents
+        run: |
+          uv pip install --system pytest
+          make test-docs-tools
       - name: Check markdown formatting
         run: |
           make fix-markdownlint

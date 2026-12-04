@@ -70,6 +70,30 @@ serve-docs:
 build-docs:
 	cd package && uv pip install -e ".[docs]"
 	zensical build --clean
+	$(MAKE) agent-markdown
+
+# Post-build step that makes the Kedro-Viz docs easier for AI agents to read. Run after
+# `zensical build`. Writes a Markdown copy of every page and llms-full.txt into site/, checks
+# docs/llms.txt against the build and the nav, then stamps the Read the Docs version into the
+# links (a no-op outside Read the Docs).
+agent-markdown:
+	python tools/emit_agent_markdown.py --site-dir=site \
+		--canary=kedro-viz_visualisation/index.html \
+		--canary-min-chars=8000 \
+		--bundle=llms-full.txt \
+		--bundle-exclude-prefix=readme \
+		--bundle-title="Kedro-Viz documentation" \
+		--bundle-summary="All Kedro-Viz documentation in one file. See llms.txt for the curated index." \
+		--url-placeholder=https://docs.kedro.org/projects/kedro-viz/en/stable/ \
+		--agent-docs="Index: https://docs.kedro.org/projects/kedro-viz/en/stable/llms.txt; full documentation: https://docs.kedro.org/projects/kedro-viz/en/stable/llms-full.txt"
+	python tools/check_llms_txt.py
+	python tools/stamp_llms_txt.py --placeholder=https://docs.kedro.org/projects/kedro-viz/en/stable/ \
+		--site-dir=site --filename=llms.txt --filename=llms-full.txt
+
+# Unit tests for the docs tools in tools/. They are separate from `make pytest`, which runs
+# the kedro_viz package tests with a coverage gate.
+test-docs-tools:
+	python -m pytest tools/tests -p no:cacheprovider
 
 fix-markdownlint:
 	npm install -g markdownlint-cli2
@@ -82,3 +106,6 @@ check-docs:
 	# are not caught at build time; the lychee step in docs-checks.yml checks
 	# links (internal + external) in the built site/.
 	zensical build --clean
+	# Also generates the Markdown for AI agents, and fails if docs/llms.txt is out of
+	# date with the nav or the build.
+	$(MAKE) agent-markdown

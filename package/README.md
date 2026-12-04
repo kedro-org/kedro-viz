@@ -60,6 +60,16 @@ There are two ways you can use Kedro-Viz:
   npm install @quantumblack/kedro-viz
   ```
 
+## For AI agents and LLMs
+
+If you are an AI agent or LLM working with Kedro-Viz, start with the [Kedro-Viz for LLMs cheatsheet](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro_viz_for_llms/) and use [llms.txt](https://docs.kedro.org/projects/kedro-viz/en/stable/llms.txt) as the machine-readable index of the documentation.
+
+Detailed documentation is available in these forms:
+
+- **Markdown copy of a page:** remove the trailing `/` from any documentation URL and append `.md`. No request header is needed.
+- **Content negotiation:** send `Accept: text/markdown, text/html;q=0.9`. Keep the HTML fallback: pages over 2 MB return HTTP 406 instead of Markdown when it is missing.
+- **Everything in one file:** fetch [llms-full.txt](https://docs.kedro.org/projects/kedro-viz/en/stable/llms-full.txt) for all the documentation in one request.
+
 ## Usage
 
 #### Compatibility with Kedro and Kedro-datasets   

@@ -15,6 +15,7 @@ Please follow the established format:
 ## Bug fixes and other changes
  - Stop `kedro viz run` waiting up to 10 minutes when the server process crashes on startup, and exit with a clear error instead. This does not apply when `--autoreload` is used. (#2813)
  - Fix npm publishing by switching the release workflow to npm trusted publishing with staged releases. (#2826)
+ - Make the Kedro-Viz documentation easier for AI agents to use: add an `llms.txt` index, a "Kedro-Viz for LLMs" cheatsheet, a Markdown copy of every page, and an `llms-full.txt` bundle of all pages.
 
 
 # Release 12.6.0

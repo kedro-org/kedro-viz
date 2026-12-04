@@ -19,5 +19,8 @@ Kedro-Viz features include:
 ♻️ Autoreload on code change.   
 🔍 Visual Workflow view to inspect execution, errors, and dataset stats.
 
+!!! tip "For AI agents and LLMs"
+    Start with the [Kedro-Viz for LLMs](kedro_viz_for_llms.md) cheatsheet, and use [`llms.txt`](llms.txt) as the machine-readable index of these docs.
+
 Take a look at the <a href="https://demo.kedro.org/" target="_blank" rel="noopener noreferrer">live demo</a> for a preview of Kedro-Viz.
 
