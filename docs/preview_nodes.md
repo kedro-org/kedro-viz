@@ -1,3 +1,7 @@
+---
+description: "Show Mermaid diagrams, text, or images for a node in Kedro-Viz, using the experimental `preview_fn` argument of a Kedro node."
+---
+
 # Preview nodes in Kedro-Viz
 
 !!! warning

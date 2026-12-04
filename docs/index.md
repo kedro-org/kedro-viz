@@ -1,3 +1,7 @@
+---
+description: "Kedro-Viz draws the pipelines, datasets, and run results of a Kedro project as an interactive graph, with themes, filters, previews, and automatic reloading."
+---
+
 # Welcome to Kedro-Viz documentation!
 
 <p align="center">

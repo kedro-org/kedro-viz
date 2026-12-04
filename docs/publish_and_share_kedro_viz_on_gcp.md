@@ -1,3 +1,7 @@
+---
+description: "Host Kedro-Viz on a Google Cloud Storage bucket behind a load balancer, and publish it from the UI or with `kedro viz deploy`."
+---
+
 # Publish and share on GCP
 
 This page describes how to publish Kedro-Viz on GCP to share it with others. It uses the spaceflights tutorial as an example.

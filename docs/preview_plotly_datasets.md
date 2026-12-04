@@ -1,3 +1,7 @@
+---
+description: "Add a reporting pipeline that saves charts with `PlotlyDataset` and `JSONDataset`, and explore them as interactive Plotly charts in Kedro-Viz."
+---
+
 # Preview Plotly charts in Kedro-Viz
 
 This page describes how to make interactive visualisations of a Kedro project with Kedro-Viz, which supports integration with [Plotly](https://plotly.com/python/).

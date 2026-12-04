@@ -1,3 +1,7 @@
+---
+description: "Reference for every option of `kedro viz run`, `kedro viz build`, and `kedro viz deploy`, with examples and the saved-file layout."
+---
+
 # Kedro Viz CLI reference
 
 The Kedro Viz CLI provides commands to visualise Kedro pipelines, deploy them to cloud platforms, and export the visualisation data. Below is a detailed description of the available commands and options.
