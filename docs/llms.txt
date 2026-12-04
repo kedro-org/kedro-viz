@@ -1,10 +1,10 @@
 # Kedro-Viz
 
-> Kedro-Viz is an interactive tool for visualising the pipelines, datasets and run results of a Kedro project, as a web app launched with `kedro viz run`, in a notebook, or as a React component.
+> Kedro-Viz is an interactive tool for visualising the pipelines, datasets, and run results of a Kedro project. It runs as a web app, in a notebook, or as a React component.
 
-Kedro-Viz is a Kedro plugin: install it with `pip install kedro-viz` and run `kedro viz run` from the root of a Kedro project to serve the visualisation at `http://127.0.0.1:4141/`. It reads the project's registered pipelines and Data Catalog. The Flowchart view shows the pipeline structure, and the Workflow view shows the results of the last `kedro run`. Catalog entries configure it through `metadata: kedro-viz:` keys such as `layer`, `preview` and `preview_args`. It keeps its files, such as `stats.json`, `kedro_pipeline_events.json` and `styles.json`, in the `.viz/` folder at the project root.
+Kedro-Viz is a Kedro plugin. Install it with `pip install kedro-viz`. Run `kedro viz run` from the root of a Kedro project to serve the visualisation at `http://127.0.0.1:4141/`. It reads the project's registered pipelines and Data Catalog. The Flowchart view shows the pipeline structure, and the Workflow view shows the results of the last `kedro run`. Catalog entries configure it through `metadata: kedro-viz:` keys such as `layer`, `preview` and `preview_args`. It keeps its files, such as `stats.json`, `kedro_pipeline_events.json` and `styles.json`, in the `.viz/` folder at the project root.
 
-Start with the [Kedro-Viz for LLMs cheatsheet](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro_viz_for_llms.md). Every link below points to a Markdown copy of the page. To fetch any other page as Markdown, remove the trailing `/` from its URL and append `.md`, or send `Accept: text/markdown, text/html;q=0.9`. The [full documentation bundle](https://docs.kedro.org/projects/kedro-viz/en/stable/llms-full.txt) has every page in one file.
+Start with the [Kedro-Viz for LLMs cheatsheet](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro_viz_for_llms.md). Every link below points to a Markdown copy of the page. To fetch any other page as Markdown, remove the trailing `/` from its URL and append `.md`. Content negotiation also works: send `Accept: text/markdown, text/html;q=0.9`. The [full documentation bundle](https://docs.kedro.org/projects/kedro-viz/en/stable/llms-full.txt) has every page in one file.
 
 ## Agent quick start
 
@@ -16,35 +16,35 @@ Start with the [Kedro-Viz for LLMs cheatsheet](https://docs.kedro.org/projects/k
 
 ## Visualise a project
 
-- [How to visualise a Kedro project](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro-viz_visualisation.md): Install Kedro-Viz and run `kedro viz run`, with `--lite` and `--autoreload`, dataset statistics, layers in `catalog.yml`, `--save-file` and `--load-file`, the `%run_viz` line magic, `NotebookVisualizer`, the React component, and the VS Code extension
-- [Visualise pipeline execution with the Workflow view](https://docs.kedro.org/projects/kedro-viz/en/stable/workflow-view.md): Show the node statuses, durations, dataset sizes and errors of the last `kedro run`, recorded in `.viz/kedro_pipeline_events.json`; full runs with `SequentialRunner` only
-- [Customise node styling in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/customise_node_styling.md): Set node fill, border, text colour and opacity per node and per theme in `.viz/styles.json`
+- [How to visualise a Kedro project](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro-viz_visualisation.md): Run `kedro viz run` with `--lite`, `--autoreload`, `--save-file`, or `--load-file`. Also covers dataset statistics, layers, notebooks, the React component, and the VS Code extension
+- [Visualise pipeline execution with the Workflow view](https://docs.kedro.org/projects/kedro-viz/en/stable/workflow-view.md): Show the node statuses, durations, dataset sizes, and errors of the last `kedro run`. Kedro-Viz records full runs with `SequentialRunner` in `.viz/kedro_pipeline_events.json`
+- [Customise node styling in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/customise_node_styling.md): Set the fill, border, text colour, and opacity of each node, per theme, in `.viz/styles.json`
 - [Slice a pipeline](https://docs.kedro.org/projects/kedro-viz/en/stable/slice_a_pipeline.md): Select two nodes in the flowchart to slice the pipeline between them and get the matching `kedro run` command
 
 ## Share a visualisation
 
-- [Publish and share Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/share_kedro_viz.md): Overview of the ways to share Kedro-Viz: `kedro viz build`, `kedro viz deploy`, the GitHub Action, and shareable filtered URLs
-- [Platform-agnostic sharing with Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/platform_agnostic_sharing_with_kedro_viz.md): Build a static Kedro-Viz site with `kedro viz build`, serve it locally over HTTP, and host it on GitHub Pages or another static host
-- [Publish and share on AWS](https://docs.kedro.org/projects/kedro-viz/en/stable/publish_and_share_kedro_viz_on_aws.md): Configure an S3 bucket for static website hosting, set AWS credentials, and publish with the UI or `kedro viz deploy --platform=aws`
-- [Publish and share on Azure](https://docs.kedro.org/projects/kedro-viz/en/stable/publish_and_share_kedro_viz_on_azure.md): Configure Azure Blob Storage for static websites with a `$web` container, set app registration credentials, and publish with the UI or `kedro viz deploy --platform=azure`
-- [Publish and share on GCP](https://docs.kedro.org/projects/kedro-viz/en/stable/publish_and_share_kedro_viz_on_gcp.md): Configure a Google Cloud Storage bucket behind a load balancer, set service account credentials, and publish with the UI or `kedro viz deploy --platform=gcp`
+- [Publish and share Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/share_kedro_viz.md): The ways to share Kedro-Viz: `kedro viz build`, `kedro viz deploy`, the GitHub Action, and shareable filtered URLs
+- [Platform-agnostic sharing with Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/platform_agnostic_sharing_with_kedro_viz.md): Build a static site with `kedro viz build`, serve it over HTTP, and host it on GitHub Pages or another static host
+- [Publish and share on AWS](https://docs.kedro.org/projects/kedro-viz/en/stable/publish_and_share_kedro_viz_on_aws.md): Configure an S3 bucket for static website hosting, and set AWS credentials. Publish from the UI or with `kedro viz deploy --platform=aws`
+- [Publish and share on Azure](https://docs.kedro.org/projects/kedro-viz/en/stable/publish_and_share_kedro_viz_on_azure.md): Configure Azure Blob Storage for static websites with a `$web` container, and set app registration credentials. Publish from the UI or with `kedro viz deploy --platform=azure`
+- [Publish and share on GCP](https://docs.kedro.org/projects/kedro-viz/en/stable/publish_and_share_kedro_viz_on_gcp.md): Configure a Google Cloud Storage bucket behind a load balancer, and set service account credentials. Publish from the UI or with `kedro viz deploy --platform=gcp`
 
 ## Previews
 
 - [Preview datasets overview](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_datasets.md): The dataset preview types Kedro-Viz supports, and how to turn previews off with `preview: false` in the catalog
-- [Preview Matplotlib charts in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_matplotlib_datasets.md): Save Matplotlib figures with `matplotlib.MatplotlibDataset` and view them as static images in the metadata panel
+- [Preview Matplotlib charts in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_matplotlib_datasets.md): Save Matplotlib figures with `matplotlib.MatplotlibDataset`, and view them as static images in the metadata panel
 - [Preview Plotly charts in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_plotly_datasets.md): Add a reporting pipeline that saves charts with `plotly.PlotlyDataset` and `plotly.JSONDataset`, and view them as interactive charts
-- [Preview tabular data in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_pandas_datasets.md): Preview `pandas.CSVDataset` and `pandas.ExcelDataset` data, and set the number of rows with `preview_args`
-- [Preview nodes in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_nodes.md): Show Mermaid, text or image previews for nodes defined with `preview_fn`; experimental
+- [Preview tabular data in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_pandas_datasets.md): Preview `pandas.CSVDataset` and `pandas.ExcelDataset` data. Set the number of rows with `preview_args`
+- [Preview nodes in Kedro-Viz](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_nodes.md): Show Mermaid, text, or image previews for nodes defined with `preview_fn`. Experimental
 - [Extend preview to custom datasets](https://docs.kedro.org/projects/kedro-viz/en/stable/preview_custom_datasets.md): Add a `preview()` method to a custom dataset that returns `TablePreview`, `ImagePreview`, `PlotlyPreview`, `JSONPreview` or `HTMLPreview`
 
 ## Migration
 
-- [Migration from Kedro-Viz native experiment tracking to kedro-mlflow](https://docs.kedro.org/projects/kedro-viz/en/stable/migrate_experiment_tracking.md): Remove the `SQLiteStore` session store and `tracking.*` datasets removed in Kedro-Viz 11.0.0, and replace them with kedro-mlflow datasets
+- [Migration from Kedro-Viz native experiment tracking to kedro-mlflow](https://docs.kedro.org/projects/kedro-viz/en/stable/migrate_experiment_tracking.md): Remove the `SQLiteStore` session store and the `tracking.*` datasets that Kedro-Viz 11.0.0 dropped. Replace them with kedro-mlflow datasets
 
 ## Reference
 
-- [Kedro-Viz CLI reference](https://docs.kedro.org/projects/kedro-viz/en/stable/cli-docs.md): Every option of `kedro viz run`, `kedro viz build` and `kedro viz deploy`, with examples and the layout of a `--save-file` folder
+- [Kedro-Viz CLI reference](https://docs.kedro.org/projects/kedro-viz/en/stable/cli-docs.md): Every option of `kedro viz run`, `kedro viz build`, and `kedro viz deploy`, with examples and the layout of a `--save-file` folder
 
 ## Related projects
 
