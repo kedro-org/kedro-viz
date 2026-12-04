@@ -10,6 +10,15 @@
   {% endif %}
 {% endblock %}
 
+{% block extrahead %}
+  {{ super() }}
+  <link rel="describedby" title="llms.txt" type="text/plain" href="{{ 'llms.txt' | url }}" />
+  {#- tools/emit_agent_markdown.py writes this Markdown copy after the build. The 404 page has none. -#}
+  {% if page and page.title %}
+  <link rel="alternate" type="text/markdown" title="{{ page.title | striptags }} as Markdown" href="{{ (page.url ~ 'index.md') | url }}" />
+  {% endif %}
+{% endblock %}
+
 {% block footer %}
 <div class="main-page-footer-container">
     <div class="main-page-footer-top">
