@@ -1,3 +1,7 @@
+---
+description: "Host Kedro-Viz on an Amazon S3 static website, with IAM credentials, and publish it from the UI or with `kedro viz deploy`."
+---
+
 # Publish and share on AWS
 
 This page describes how to publish Kedro-Viz on AWS to share it with others. It uses the spaceflights tutorial as an example.

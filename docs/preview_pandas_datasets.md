@@ -1,3 +1,7 @@
+---
+description: "Preview the first rows of `pandas.CSVDataset` and `pandas.ExcelDataset` data in Kedro-Viz, and set the row count with `preview_args`."
+---
+
 # Preview tabular data in Kedro-Viz
 
 We use the [spaceflights tutorial](https://docs.kedro.org/en/stable/tutorial/spaceflights_tutorial.html) to demonstrate how to add data preview for the `customer`, `shuttle` and `reviews` datasets. Even if you have not yet worked through the tutorial, you can still follow this example; you'll need to use the Kedro starter for the spaceflights tutorial to generate a copy of the project with working code in place.

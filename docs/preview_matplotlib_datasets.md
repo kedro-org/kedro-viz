@@ -1,3 +1,7 @@
+---
+description: "Save Matplotlib figures with `MatplotlibDataset` in a reporting pipeline, and view them as static images in the Kedro-Viz metadata panel."
+---
+
 # Preview Matplotlib charts in Kedro-Viz 
 
 This page describes how to output static visualisations of a Kedro project with Kedro-Viz, which supports integration with [Matplotlib](https://matplotlib.org/). You can view Matplotlib charts in Kedro-Viz when you use the MatplotlibDataset dataset.

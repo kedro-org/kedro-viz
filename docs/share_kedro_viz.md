@@ -1,3 +1,7 @@
+---
+description: "Compare the ways to share a Kedro-Viz visualisation: static builds, cloud deploys, the GitHub Action, and URLs that keep your filters."
+---
+
 # Publish and share Kedro-Viz
 
 The publish and share feature on Kedro-Viz enables seamless sharing of pipeline visualizations on any static website hosting platform. There are two methods:

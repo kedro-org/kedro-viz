@@ -1,3 +1,7 @@
+---
+description: "Set the fill, border, text colour, and opacity of individual nodes, with separate light and dark theme styles, in `.viz/styles.json`."
+---
+
 # Customise node styling in Kedro-Viz
 
 From Kedro-Viz version 12.2.0, you can customise the visual appearance of nodes in your pipeline flowchart. You can apply custom colors, styling, and theme-specific appearances to individual nodes to help distinguish different types of operations, highlight important components, or create visual groupings in your pipeline.
