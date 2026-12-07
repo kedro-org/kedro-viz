@@ -8,6 +8,7 @@ Please follow the established format:
 # Upcoming Release
 
 ## Major features and improvements
+ - Add support for Python 3.15.
  - Dropped support for Python 3.10 (EOL Oct 2026). Minimum supported version is now 3.11.
  - Extend dataset statistics to dictionaries of DataFrames, such as partitioned and multi-sheet Excel datasets. (#2771)
  - Add dataset statistics for Polars `DataFrame` and `LazyFrame` datasets. (#2811)
