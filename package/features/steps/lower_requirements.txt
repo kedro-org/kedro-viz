@@ -8,7 +8,8 @@ watchfiles==1.2.0; python_version < '3.15'
 watchfiles==1.3.0; python_version >= '3.15'
 plotly==4.8
 packaging==23.0
-pandas==2.0.3; python_version < '3.12'
+# The Kedro 1.9.0 starters install pandera, which needs pandas 2.1.1 or newer.
+pandas==2.1.1; python_version < '3.12'
 pandas==2.2.2; python_version >= '3.12' and python_version < '3.13'
 pandas==2.2.3; python_version >= '3.13' and python_version < '3.14'
 pandas==2.3.3; python_version >= '3.14' and python_version < '3.15'
