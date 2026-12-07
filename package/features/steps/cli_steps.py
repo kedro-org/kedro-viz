@@ -76,10 +76,12 @@ def create_project_with_starter(context, starter):
 
 @given("I have installed the project's requirements")
 def install_project_requirements(context):
-    """Run ``pip install -r requirements.txt``."""
-    requirements_path = str(context.root_project_dir) + "/requirements.txt"
+    """Install the project and its dependencies with pip.
 
-    cmd = [context.pip, "install", "-r", requirements_path]
+    Projects created with Kedro 1.9.0+ have no ``requirements.txt``: the
+    dependencies are only in ``pyproject.toml``.
+    """
+    cmd = [context.pip, "install", str(context.root_project_dir)]
     res = run(cmd, env=context.env)
 
     if res.returncode != OK_EXIT_CODE:
@@ -98,8 +100,7 @@ def install_lower_bound_requirements(context):
         context.pip,
         "install",
         str(cwd.parents[1]),
-        "-r",
-        str(context.root_project_dir / "requirements.txt"),
+        str(context.root_project_dir),
         "-r",
         str(requirements_path),
         "--force-reinstall",
