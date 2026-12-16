@@ -7,7 +7,9 @@ uvicorn[standard]==0.30.0
 watchfiles==1.2.0
 plotly==4.8
 packaging==23.0
-pandas==2.0.3; python_version < '3.12'
+# The spaceflights starter depends on kedro[pandera-pandas], and pandera>=0.24
+# requires pandas>=2.1.1, so 2.0.x can't be installed alongside it.
+pandas==2.1.1; python_version < '3.12'
 pandas==2.2.2; python_version >= '3.12' and python_version < '3.13'
 pandas==2.2.3; python_version >= '3.13' and python_version < '3.14'
 pandas==2.3.3; python_version >= '3.14'

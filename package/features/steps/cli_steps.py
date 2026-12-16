@@ -76,10 +76,19 @@ def create_project_with_starter(context, starter):
 
 @given("I have installed the project's requirements")
 def install_project_requirements(context):
-    """Run ``pip install -r requirements.txt``."""
-    requirements_path = str(context.root_project_dir) + "/requirements.txt"
+    """Install the project and its dependencies from ``pyproject.toml``.
 
-    cmd = [context.pip, "install", "-r", requirements_path]
+    Starters no longer ship a ``requirements.txt``. The project depends on
+    ``kedro-viz``, so the local package is installed in the same command to
+    stop pip from replacing it with the release from PyPI.
+    """
+    viz_package_dir = Path(__file__).resolve().parents[2]
+    cmd = [
+        context.pip,
+        "install",
+        str(context.root_project_dir),
+        str(viz_package_dir),
+    ]
     res = run(cmd, env=context.env)
 
     if res.returncode != OK_EXIT_CODE:
@@ -98,8 +107,7 @@ def install_lower_bound_requirements(context):
         context.pip,
         "install",
         str(cwd.parents[1]),
-        "-r",
-        str(context.root_project_dir / "requirements.txt"),
+        str(context.root_project_dir),
         "-r",
         str(requirements_path),
         "--force-reinstall",
