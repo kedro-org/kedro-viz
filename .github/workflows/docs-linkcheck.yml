@@ -10,6 +10,7 @@ on:
       - 'Makefile'
       - 'zensical.toml'
       - 'package/pyproject.toml'
+      - 'tools/*.py'
       - '.github/workflows/docs-linkcheck.yml'
   pull_request:
     branches:
@@ -20,6 +21,7 @@ on:
       - 'Makefile'
       - 'zensical.toml'
       - 'package/pyproject.toml'
+      - 'tools/*.py'
       - '.github/workflows/docs-linkcheck.yml'
 
 concurrency:

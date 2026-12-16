@@ -31,6 +31,7 @@ nav = [
   {"Kedro" = "https://docs.kedro.org/en/stable/getting-started/course/"},
   {"Kedro-Viz" = [
     {"Overview" = "index.md"},
+    {"Kedro-Viz for LLMs" = "kedro_viz_for_llms.md"},
     {"Learn about Kedro-Viz" = [
       {"How to visualise a Kedro project" = "kedro-viz_visualisation.md"},
       {"Sharing Kedro-Viz" = [
@@ -143,6 +144,9 @@ title = "Contents"
 generic = true
 
 [project.markdown_extensions.pymdownx.highlight]
+# Adds a language-* class to code blocks, so the Markdown copies for AI agents
+# keep their fence languages. The rendered HTML looks the same.
+pygments_lang_class = true
 
 [project.markdown_extensions.pymdownx.superfences]
 
