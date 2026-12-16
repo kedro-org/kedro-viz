@@ -5,6 +5,10 @@ include = [
     "package/tests/*.py",
     "package/features/*.py",
     "demo-project/*.py",
+    "tools/check_llms_txt.py",
+    "tools/emit_agent_markdown.py",
+    "tools/stamp_llms_txt.py",
+    "tools/tests/*.py",
 ]
 
 [lint]

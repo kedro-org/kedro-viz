@@ -34,6 +34,8 @@ docs = [
    "mkdocstrings>=0.29.1",
    "mkdocstrings-python>=1.0.2",  # Zensical's mkdocstrings integration needs >= 1.0.2.
    "linkchecker>=10.2.1",
+   "beautifulsoup4",  # Markdown copies of the docs for AI agents (tools/emit_agent_markdown.py).
+   "markdownify",
 ]
 aws = ["s3fs>=2021.4"]
 azure = ["adlfs>=2021.4"]
