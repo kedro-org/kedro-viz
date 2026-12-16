@@ -15,6 +15,7 @@ Please follow the established format:
 ## Bug fixes and other changes
  - Stop `kedro viz run` waiting up to 10 minutes when the server process crashes on startup, and exit with a clear error instead. This does not apply when `--autoreload` is used. (#2813)
  - Fix npm publishing by switching the release workflow to npm trusted publishing with staged releases. (#2826)
+ - Prevent duplicate parameter entries in modular pipeline node list tree. (#2823)
 
 
 # Release 12.6.0
