@@ -15,7 +15,7 @@ Please follow the established format:
 ## Bug fixes and other changes
  - Stop `kedro viz run` waiting up to 10 minutes when the server process crashes on startup, and exit with a clear error instead. This does not apply when `--autoreload` is used. (#2813)
  - Fix npm publishing by switching the release workflow to npm trusted publishing with staged releases. (#2826)
- - Add a one-sentence `description:` to the frontmatter of every documentation page, for search engines and AI agents.
+ - Add a one-sentence `description:` to the frontmatter of every documentation page, for search engines and AI agents. (#2839)
  - Add documentation for AI agents: an `llms.txt` index, a "Kedro-Viz for LLMs" cheatsheet, a Markdown copy of every page, and an `llms-full.txt` bundle. (#2838)
 
 
