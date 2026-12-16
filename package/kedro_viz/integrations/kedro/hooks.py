@@ -23,10 +23,15 @@ logger = logging.getLogger(__name__)
 class DatasetStatsHook:
     """Class to collect dataset statistics during a kedro run
     and save it to a JSON file. The class currently supports
-    (pd.DataFrame, pl.DataFrame, pl.LazyFrame) dataset instances and
-    dictionaries of (pd.DataFrame) instances"""
+    (pd.DataFrame, pl.DataFrame, pl.LazyFrame, pyspark.sql.DataFrame) dataset
+    instances and dictionaries of (pd.DataFrame) instances"""
 
     def __init__(self):
+        self._stats = defaultdict(dict)
+
+    @hook_impl
+    def before_pipeline_run(self):
+        """Reset collected dataset statistics at the start of each pipeline run."""
         self._stats = defaultdict(dict)
 
     @hook_impl
@@ -41,8 +46,9 @@ class DatasetStatsHook:
     def after_dataset_loaded(self, dataset_name: str, data: Any):
         """Hook to be invoked after a dataset is loaded from the catalog.
         Once the dataset is loaded, extract the required dataset statistics.
-        The hook currently supports (pd.DataFrame, pl.DataFrame, pl.LazyFrame)
-        dataset instances and dictionaries of (pd.DataFrame) instances
+        The hook currently supports (pd.DataFrame, pl.DataFrame, pl.LazyFrame,
+        pyspark.sql.DataFrame) dataset instances and dictionaries of
+        (pd.DataFrame) instances
 
         Args:
             dataset_name: name of the dataset that was loaded from the catalog.
@@ -55,8 +61,9 @@ class DatasetStatsHook:
     def after_dataset_saved(self, dataset_name: str, data: Any):
         """Hook to be invoked after a dataset is saved to the catalog.
         Once the dataset is saved, extract the required dataset statistics.
-        The hook currently supports (pd.DataFrame, pl.DataFrame, pl.LazyFrame)
-        dataset instances and dictionaries of (pd.DataFrame) instances
+        The hook currently supports (pd.DataFrame, pl.DataFrame, pl.LazyFrame,
+        pyspark.sql.DataFrame) dataset instances and dictionaries of
+        (pd.DataFrame) instances
 
         Args:
             dataset_name: name of the dataset that was saved to the catalog.
@@ -96,13 +103,31 @@ class DatasetStatsHook:
                 "Unable to write dataset statistics for the pipeline: %s", exc
             )
 
+    def _record_lazy_column_stats(self, stats_dataset_name: str, column_count: int):
+        previous_stats = self._stats.get(stats_dataset_name, {})
+        self._stats[stats_dataset_name] = {"columns": column_count}
+        # keep row count and file size recorded for an eager frame of the same
+        # file (e.g. a transcoded dataset); they still apply.
+        if "partitions" not in previous_stats:
+            if "rows" in previous_stats:
+                self._stats[stats_dataset_name]["rows"] = previous_stats["rows"]
+            if "file_size" in previous_stats:
+                self._stats[stats_dataset_name]["file_size"] = previous_stats[
+                    "file_size"
+                ]
+
     def create_dataset_stats(self, dataset_name: str, data: Any, on_save: bool = False):
         """Helper method to create dataset statistics.
-        Currently supports (pd.DataFrame, pl.DataFrame, pl.LazyFrame) dataset
-        instances and dictionaries of (pd.DataFrame) instances or lazy partition
-        loaders. For a pl.LazyFrame the rows are not counted, because that would
-        execute the lazy query; a row count already recorded for the dataset, such
-        as one saved as a transcoded pandas frame, is kept.
+        Currently supports (pd.DataFrame, pl.DataFrame, pl.LazyFrame,
+        pyspark.sql.DataFrame) dataset instances and dictionaries of
+        (pd.DataFrame) instances or lazy partition loaders. For a pl.LazyFrame
+        or a PySpark DataFrame the rows are not counted, because that would
+        execute the lazy query or Spark ``count()`` action (note that reading
+        ``data.columns`` on Spark Connect still sends an AnalyzePlan request);
+        a row count already recorded for the dataset, such as one saved as a
+        transcoded pandas frame, is kept. File size is also skipped for Spark
+        frames to avoid recursive directory walks over Delta, versioned,
+        streaming, or remote paths.
 
         Args:
             dataset_name: The dataset name for which we need the statistics
@@ -112,10 +137,21 @@ class DatasetStatsHook:
         try:
             import pandas as pd
 
-            # polars is optional, so only check for its types if it is already loaded
+            # polars and pyspark are optional, so only check for their types if already loaded
             pl = sys.modules.get("polars")
+            ps = sys.modules.get("pyspark.sql")
+            ps_connect = sys.modules.get("pyspark.sql.connect.dataframe")
+            spark_types = tuple(
+                t
+                for t in (
+                    getattr(ps, "DataFrame", None),
+                    getattr(ps_connect, "DataFrame", None),
+                )
+                if isinstance(t, type)
+            )
             stats_dataset_name = self.get_stats_dataset_name(dataset_name)
             is_lazy = False
+            is_spark = False
 
             if isinstance(data, pd.DataFrame) or (
                 pl and isinstance(data, pl.DataFrame)
@@ -132,12 +168,11 @@ class DatasetStatsHook:
                     if hasattr(data, "collect_schema")
                     else data.columns
                 )
-                previous_stats = self._stats.get(stats_dataset_name, {})
-                self._stats[stats_dataset_name] = {"columns": len(schema)}
-                # keep a row count recorded for an eager frame of the same
-                # file (e.g. a transcoded dataset); it still applies.
-                if "rows" in previous_stats and "partitions" not in previous_stats:
-                    self._stats[stats_dataset_name]["rows"] = previous_stats["rows"]
+                self._record_lazy_column_stats(stats_dataset_name, len(schema))
+
+            elif spark_types and isinstance(data, spark_types):
+                is_spark = True
+                self._record_lazy_column_stats(stats_dataset_name, len(data.columns))
 
             elif isinstance(data, dict) and data:
                 materialised = all(
@@ -169,7 +204,7 @@ class DatasetStatsHook:
 
             current_dataset = self.datasets.get(dataset_name)
 
-            if current_dataset and not (on_save and is_lazy):
+            if current_dataset and not is_spark and not (on_save and is_lazy):
                 dataset_file_size = self.get_file_size(current_dataset)
                 if dataset_file_size:
                     self._stats[stats_dataset_name]["file_size"] = dataset_file_size

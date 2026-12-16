@@ -405,6 +405,161 @@ def test_after_dataset_loaded_polars_lazy_frame_drops_partition_stats(
     }
 
 
+def _fake_pyspark_modules(mocker):
+    class FakeSparkDataFrame:
+        def __init__(self, columns):
+            self.columns = columns
+            self.count_called = False
+
+        def count(self):
+            self.count_called = True
+            return 0
+
+    class FakeConnectDataFrame:
+        def __init__(self, columns):
+            self.columns = columns
+            self.count_called = False
+
+        def count(self):
+            self.count_called = True
+            return 0
+
+    fake_ps = type(sys)("pyspark.sql")
+    fake_ps.DataFrame = FakeSparkDataFrame
+    fake_connect = type(sys)("pyspark.sql.connect.dataframe")
+    fake_connect.DataFrame = FakeConnectDataFrame
+    mocker.patch.dict(
+        sys.modules,
+        {"pyspark.sql": fake_ps, "pyspark.sql.connect.dataframe": fake_connect},
+    )
+    return FakeSparkDataFrame, FakeConnectDataFrame
+
+
+def test_after_dataset_loaded_spark_dataframe(
+    mocker, example_dataset_stats_hook_obj, example_catalog, example_data_frame
+):
+    fake_spark_df_cls, _ = _fake_pyspark_modules(mocker)
+    data = fake_spark_df_cls(list(example_data_frame.columns))
+    example_dataset_stats_hook_obj.after_catalog_created(example_catalog)
+    example_dataset_stats_hook_obj.after_dataset_loaded("companies", data)
+
+    # rows are not recorded, as counting them would trigger a Spark job
+    assert not data.count_called
+    assert example_dataset_stats_hook_obj._stats["companies"] == {
+        "columns": example_data_frame.shape[1]
+    }
+
+
+def test_after_dataset_loaded_spark_connect_dataframe(
+    mocker, example_dataset_stats_hook_obj, example_catalog, example_data_frame
+):
+    _, fake_connect_df_cls = _fake_pyspark_modules(mocker)
+    data = fake_connect_df_cls(list(example_data_frame.columns))
+    example_dataset_stats_hook_obj.after_catalog_created(example_catalog)
+    example_dataset_stats_hook_obj.after_dataset_loaded("companies", data)
+
+    assert not data.count_called
+    assert example_dataset_stats_hook_obj._stats["companies"] == {
+        "columns": example_data_frame.shape[1]
+    }
+
+
+def test_after_dataset_saved_spark_dataframe_skips_file_size(
+    mocker, tmp_path, example_dataset_stats_hook_obj, example_data_frame
+):
+    fake_spark_df_cls, _ = _fake_pyspark_modules(mocker)
+    spark_dir = tmp_path / "companies.parquet"
+    spark_dir.mkdir()
+    (spark_dir / "part-00000.parquet").write_bytes(b"spark-data")
+    (spark_dir / "_SUCCESS").write_bytes(b"")
+
+    class FakeSparkDataset:
+        _filepath = str(spark_dir)
+
+    get_file_size_spy = mocker.spy(example_dataset_stats_hook_obj, "get_file_size")
+    example_dataset_stats_hook_obj.after_catalog_created(
+        DataCatalog({"companies": FakeSparkDataset()})
+    )
+    data = fake_spark_df_cls(list(example_data_frame.columns))
+    example_dataset_stats_hook_obj.after_dataset_saved("companies", data)
+
+    assert not data.count_called
+    get_file_size_spy.assert_not_called()
+    assert example_dataset_stats_hook_obj._stats["companies"] == {
+        "columns": example_data_frame.shape[1],
+    }
+
+
+def test_after_dataset_loaded_spark_dataframe_keeps_transcoded_rows(
+    mocker, tmp_path, example_dataset_stats_hook_obj, example_data_frame
+):
+    fake_spark_df_cls, _ = _fake_pyspark_modules(mocker)
+    csv_path = tmp_path / "companies.csv"
+    example_data_frame.to_csv(csv_path, index=False)
+
+    class FakeFileDataset:
+        filepath = str(csv_path)
+
+    catalog = DataCatalog({"companies@pandas": FakeFileDataset()})
+    example_dataset_stats_hook_obj.after_catalog_created(catalog)
+    example_dataset_stats_hook_obj.after_dataset_saved(
+        "companies@pandas", example_data_frame
+    )
+    spark_df = fake_spark_df_cls(list(example_data_frame.columns))
+    example_dataset_stats_hook_obj.after_dataset_loaded("companies@spark", spark_df)
+
+    assert not spark_df.count_called
+    assert example_dataset_stats_hook_obj._stats["companies"] == {
+        "rows": example_data_frame.shape[0],
+        "columns": example_data_frame.shape[1],
+        "file_size": csv_path.stat().st_size,
+    }
+
+
+def test_before_pipeline_run_resets_stats(
+    example_dataset_stats_hook_obj, example_catalog, example_data_frame
+):
+    example_dataset_stats_hook_obj.after_catalog_created(example_catalog)
+    example_dataset_stats_hook_obj.after_dataset_loaded("companies", example_data_frame)
+    assert "companies" in example_dataset_stats_hook_obj._stats
+
+    example_dataset_stats_hook_obj.before_pipeline_run()
+    assert example_dataset_stats_hook_obj._stats == {}
+
+
+def test_after_dataset_loaded_spark_dataframe_drops_partition_stats(
+    mocker, example_dataset_stats_hook_obj, example_catalog, example_data_frame
+):
+    fake_spark_df_cls, _ = _fake_pyspark_modules(mocker)
+    example_dataset_stats_hook_obj.after_catalog_created(example_catalog)
+    example_dataset_stats_hook_obj.after_dataset_loaded(
+        "companies",
+        {"part_1": example_data_frame, "part_2": example_data_frame},
+    )
+    example_dataset_stats_hook_obj.after_dataset_loaded(
+        "companies", fake_spark_df_cls(list(example_data_frame.columns))
+    )
+
+    assert example_dataset_stats_hook_obj._stats["companies"] == {
+        "columns": example_data_frame.shape[1]
+    }
+
+
+def test_after_dataset_loaded_without_pyspark(
+    mocker, example_dataset_stats_hook_obj, example_catalog, example_data_frame
+):
+    mocker.patch.dict(
+        sys.modules, {"pyspark.sql": None, "pyspark.sql.connect.dataframe": None}
+    )
+    example_dataset_stats_hook_obj.after_catalog_created(example_catalog)
+    example_dataset_stats_hook_obj.after_dataset_loaded("companies", example_data_frame)
+
+    assert example_dataset_stats_hook_obj._stats["companies"] == {
+        "rows": example_data_frame.shape[0],
+        "columns": example_data_frame.shape[1],
+    }
+
+
 @pytest.mark.parametrize("dataset_name", ["companies", "companies@pandas1"])
 def test_after_pipeline_run(
     dataset_name,

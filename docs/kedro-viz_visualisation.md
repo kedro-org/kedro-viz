@@ -67,7 +67,7 @@ If a visualisation panel opens up and a pipeline is not visible, refresh the vie
 
 To exit the visualisation, close the browser tab. To regain control of the terminal, enter `^+c` on Mac or `Ctrl+c` on Windows or Linux machines.
 
-Kedro-Viz provides stats related to datasets under the metadata panel. Stats are collected for pandas and Polars DataFrames. For a Polars LazyFrame, such as the data loaded by `polars.LazyPolarsDataset`, the rows are not counted, because that would execute the lazy query. The row count is shown only if it was already recorded for the same dataset, for example when a transcoded pandas or Polars DataFrame of it was saved or loaded earlier in the run.
+Kedro-Viz provides stats related to datasets under the metadata panel. Stats are collected for pandas, Polars, and PySpark DataFrames. For a Polars LazyFrame, such as the data loaded by `polars.LazyPolarsDataset`, or a PySpark DataFrame, the rows are not counted, because that would execute the lazy query or trigger a Spark `count()` action (note that on Spark Connect, reading `data.columns` may still send an `AnalyzePlan` request). File size is also skipped for Spark datasets to avoid expensive directory walks. The row count (and file size) is shown only if it was already recorded for the same dataset, for example when a transcoded pandas or Polars DataFrame of it was saved or loaded earlier in the run.
 
 ![](./images/pipeline_dataset_stats.png)
 
