@@ -1,3 +1,7 @@
+---
+description: "Install Kedro-Viz, start it with `kedro viz run`, and use layers, dataset statistics, lite mode, automatic reloading, notebooks, and the React component."
+---
+
 # How to visualise a Kedro project
 
 

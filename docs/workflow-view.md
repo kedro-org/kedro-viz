@@ -1,3 +1,7 @@
+---
+description: "Inspect the node statuses, durations, dataset sizes, and errors of your last `kedro run` in the Kedro-Viz Workflow view."
+---
+
 # Workflow view
 
 Available from Kedro-Viz 12.0.0 onward, the Workflow view helps you visualise and debug your most recent kedro run. You’ll be able to see which nodes succeeded, failed, or were skipped - all in one place.

@@ -1,3 +1,7 @@
+---
+description: "Select two nodes in the Kedro-Viz flowchart to slice the pipeline between them, and copy the matching `kedro run` command."
+---
+
 # Slice a pipeline
 
 Slicing a pipeline in Kedro refers to creating a subset of a pipeline's nodes, which can help in focusing on specific parts of the pipeline. There are two primary ways to achieve this:

@@ -1,3 +1,7 @@
+---
+description: "The dataset preview types that Kedro-Viz shows in the metadata panel, and how to turn previews off per dataset or globally."
+---
+
 # Preview datasets in Kedro-Viz
 
 To provide users with a glimpse of their datasets within a Kedro project, Kedro-Viz offers a preview feature. 

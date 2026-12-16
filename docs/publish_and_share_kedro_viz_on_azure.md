@@ -1,3 +1,7 @@
+---
+description: "Host Kedro-Viz on an Azure Blob Storage static website, with app registration credentials, and publish it from the UI or with `kedro viz deploy`."
+---
+
 # Publish and share on Azure
 
 This page describes how to publish Kedro-Viz on Azure to share it with others. It uses the spaceflights tutorial as an example.

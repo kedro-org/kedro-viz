@@ -1,3 +1,7 @@
+---
+description: "Remove the experiment tracking setup that Kedro-Viz 11.0.0 dropped, and move its tracking datasets to the matching kedro-mlflow datasets."
+---
+
 # Migration from Kedro-Viz native experiment tracking to `kedro-mlflow`
 
 With the deprecation of Kedro-Viz experiment tracking from version 11.0.0, transitioning to [`kedro-mlflow`](https://kedro-mlflow.readthedocs.io/en/0.14.3/) offers enhanced experiment tracking and artifact management. This guide outlines the steps to:

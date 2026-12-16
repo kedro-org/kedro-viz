@@ -1,3 +1,7 @@
+---
+description: "Add a `preview()` method to a custom dataset so that Kedro-Viz shows its data as a table, chart, image, JSON, or HTML."
+---
+
 # Extend preview to custom datasets
 
 When creating a custom dataset, if you wish to enable data preview for that dataset, you must implement a `preview()` function within the custom dataset class. Kedro-Viz supports previewing tables, Plotly charts, images, JSON objects, and HTML content.
