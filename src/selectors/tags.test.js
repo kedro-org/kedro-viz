@@ -65,13 +65,14 @@ describe('Selectors', () => {
     });
 
     it('excludes modular pipeline nodes from tag node counts', () => {
+      const modularPipelineNodeId = 'data_processing';
       const stateWithModularPipelineTag = {
         ...mockState.spaceflights,
         node: {
           ...mockState.spaceflights.node,
           tags: {
             ...mockState.spaceflights.node.tags,
-            data_processing: ['preprocessing'],
+            [modularPipelineNodeId]: ['preprocessing'],
           },
         },
       };
