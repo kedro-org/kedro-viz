@@ -467,15 +467,11 @@ class TestAddDataset:
             ROOT_MODULAR_PIPELINE_ID
         ].children
         assert (
-            ModularPipelineChild(
-                id=graph_node.id, type=GraphNodeType.PARAMETERS
-            )
+            ModularPipelineChild(id=graph_node.id, type=GraphNodeType.PARAMETERS)
             in root_children
         )
         assert (
-            ModularPipelineChild(
-                id=graph_node.id, type=GraphNodeType.DATA
-            )
+            ModularPipelineChild(id=graph_node.id, type=GraphNodeType.DATA)
             not in root_children
         )
 
@@ -610,9 +606,7 @@ class TestAddPipelines:
             c for c in root_children if c.type == GraphNodeType.PARAMETERS
         ]
         assert len(param_children) == 1
-        data_children = [
-            c for c in root_children if c.type == GraphNodeType.DATA
-        ]
+        data_children = [c for c in root_children if c.type == GraphNodeType.DATA]
         assert len(data_children) == 1
 
     def test_get_default_selected_pipelines_without_default(
