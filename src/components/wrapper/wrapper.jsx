@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { connect } from 'react-redux';
-import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  MemoryRouter,
+  Switch,
+  Route,
+} from 'react-router-dom';
 import classnames from 'classnames';
 import { isRunningLocally, sanitizedPathname } from '../../utils';
 import { isBackendAvailable } from '../../utils/data-source';
@@ -68,24 +73,26 @@ export const Wrapper = ({ dataSource, displayGlobalNavigation, theme }) => {
       })}
     >
       <h1 className="pipeline-title">Kedro-Viz</h1>
-      <Router>
-        {displayGlobalNavigation ? (
-          <>
-            <GlobalToolbar isOutdated={isOutdated} />
-            <SettingsModal
-              isOutdated={isOutdated}
-              latestVersion={latestVersion}
-            />
-            {isRunningLocally() ? <ShareableUrlModal /> : null}
-            {version && (
-              <UpdateReminder isOutdated={isOutdated} version={version} />
-            )}
-            {allKedroVizRoutes}
-          </>
-        ) : (
-          allKedroVizRoutes
-        )}
-      </Router>
+      {displayGlobalNavigation ? (
+        <Router>
+          <GlobalToolbar isOutdated={isOutdated} />
+          <SettingsModal
+            isOutdated={isOutdated}
+            latestVersion={latestVersion}
+          />
+          {isRunningLocally() ? <ShareableUrlModal /> : null}
+          {version && (
+            <UpdateReminder isOutdated={isOutdated} version={version} />
+          )}
+          {allKedroVizRoutes}
+        </Router>
+      ) : (
+        <MemoryRouter
+          initialEntries={[window.location.pathname + window.location.search]}
+        >
+          {allKedroVizRoutes}
+        </MemoryRouter>
+      )}
     </div>
   );
 };
